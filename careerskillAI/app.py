@@ -15,6 +15,7 @@ import requests
 import pymupdf
 
 FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
+FRONTEND_DIST_DIR = FRONTEND_DIR / "dist"
 DATABASE_PATH = Path(__file__).resolve().parent.parent / "database" / "careerskill.db"
 MAX_RESUME_SIZE = 5 * 1024 * 1024
 MAX_RESUME_REQUEST_SIZE = MAX_RESUME_SIZE + 64 * 1024
@@ -624,7 +625,19 @@ def build_chat_response(message, profile, analysis):
 
 @app.route("/")
 def home():
+    if (FRONTEND_DIST_DIR / "index.html").is_file():
+        return send_from_directory(FRONTEND_DIST_DIR, "index.html")
     return send_from_directory(FRONTEND_DIR, "index.html")
+
+@app.route("/assets/<path:filename>")
+def frontend_assets(filename):
+    return send_from_directory(FRONTEND_DIST_DIR / "assets", filename)
+
+@app.route("/favicon.svg")
+def frontend_favicon():
+    if (FRONTEND_DIST_DIR / "favicon.svg").is_file():
+        return send_from_directory(FRONTEND_DIST_DIR, "favicon.svg")
+    return ("", 204)
 
 @app.route("/api")
 def api_home():
