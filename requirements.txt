@@ -1,0 +1,4 @@
+Flask
+Flask-Cors
+requests
+PyMuPDF>=1.24,<2
