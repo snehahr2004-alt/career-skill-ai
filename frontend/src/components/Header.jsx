@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useEffect, useRef, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   Bell,
   ChevronDown,
@@ -11,9 +11,9 @@ import {
   Terminal,
   User,
   X,
-} from 'lucide-react';
-import { useTheme } from '../lib/theme';
-import { getInitials } from '../lib/format';
+} from "lucide-react";
+import { useTheme } from "../lib/theme";
+import { getInitials } from "../lib/format";
 
 export function Header({
   studentName,
@@ -36,25 +36,25 @@ export function Header({
       }
     };
     const handleEscape = (event) => {
-      if (event.key === 'Escape') {
+      if (event.key === "Escape") {
         setMenuOpen(false);
       }
     };
-    document.addEventListener('mousedown', handleClickOutside);
-    document.addEventListener('keydown', handleEscape);
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleEscape);
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-      document.removeEventListener('keydown', handleEscape);
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleEscape);
     };
   }, []);
 
-  const displayName = studentName || 'Student profile';
+  const displayName = studentName || "Student profile";
   const initials = getInitials(studentName);
 
   return (
     <header
       className="sticky top-0 z-40 h-16 border-b border-[var(--border)] backdrop-blur-md transition-colors"
-      style={{ backgroundColor: 'var(--bg-header)' }}
+      style={{ backgroundColor: "var(--bg-header)" }}
     >
       <div className="mx-auto flex h-full max-w-[1600px] items-center justify-between gap-3 px-4 sm:px-6">
         {/* Left: mobile menu + brand */}
@@ -62,12 +62,18 @@ export function Header({
           <button
             type="button"
             onClick={onToggleMobileNav}
-            aria-label={mobileNavOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-label={
+              mobileNavOpen ? "Close navigation menu" : "Open navigation menu"
+            }
             aria-controls="app-sidebar"
             aria-expanded={mobileNavOpen}
             className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--ink)] lg:hidden"
           >
-            {mobileNavOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            {mobileNavOpen ? (
+              <X className="h-4 w-4" />
+            ) : (
+              <Menu className="h-4 w-4" />
+            )}
           </button>
 
           <a
@@ -82,7 +88,9 @@ export function Header({
               <strong className="font-display text-sm font-bold tracking-tight text-[var(--ink)]">
                 CareerSkill AI
               </strong>
-              <span className="text-[11px] text-[var(--ink-muted)]">Student career studio</span>
+              <span className="text-[11px] text-[var(--ink-muted)]">
+                Student career studio
+              </span>
             </span>
           </a>
         </div>
@@ -116,8 +124,8 @@ export function Header({
           <button
             type="button"
             onClick={toggleTheme}
-            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
-            title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+            title={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
             className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] transition-all hover:border-[var(--border-strong)] hover:text-[var(--ink)] active:scale-95 cursor-pointer"
           >
             <AnimatePresence mode="wait" initial={false}>
@@ -129,7 +137,7 @@ export function Header({
                 transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
                 className="flex items-center justify-center"
               >
-                {theme === 'dark' ? (
+                {theme === "dark" ? (
                   <Sun className="h-4 w-4 text-amber-400" />
                 ) : (
                   <Moon className="h-4 w-4 text-slate-700" />
@@ -166,7 +174,7 @@ export function Header({
               </span>
               <ChevronDown
                 className={`h-3.5 w-3.5 text-[var(--ink-faint)] transition-transform duration-150 ${
-                  menuOpen ? 'rotate-180' : ''
+                  menuOpen ? "rotate-180" : ""
                 }`}
               />
             </button>

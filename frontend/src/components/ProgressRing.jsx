@@ -1,10 +1,18 @@
-import { useEffect, useState } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { useEffect, useState } from "react";
+import { useReducedMotion } from "framer-motion";
 
-export function ProgressRing({ value, label, size = 112, strokeWidth = 8, className = '' }) {
+export function ProgressRing({
+  value,
+  label,
+  size = 112,
+  strokeWidth = 8,
+  className = "",
+}) {
   const prefersReduced = useReducedMotion();
   const normalized = Math.max(0, Math.min(Number(value) || 0, 100));
-  const [displayValue, setDisplayValue] = useState(prefersReduced ? normalized : 0);
+  const [displayValue, setDisplayValue] = useState(
+    prefersReduced ? normalized : 0,
+  );
 
   useEffect(() => {
     if (prefersReduced) {
@@ -85,7 +93,7 @@ export function ProgressRing({ value, label, size = 112, strokeWidth = 8, classN
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-2">
         <strong
           className="font-mono-num text-[var(--ink)] font-semibold leading-none"
-          style={{ fontSize: size >= 110 ? '1.35rem' : '1.05rem' }}
+          style={{ fontSize: size >= 110 ? "1.35rem" : "1.05rem" }}
         >
           {formatted}
         </strong>
